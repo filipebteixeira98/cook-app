@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ScrollView } from 'react-native'
+import { Alert, ScrollView } from 'react-native'
 
 import { Ingredient } from '../Ingredient'
+import { Selected } from '../Selected'
 
 import { styles } from './styles'
 
@@ -18,20 +19,42 @@ export function Ingredients() {
     setSelected((previousState) => [...previousState, value])
   }
 
+  function handleClearSelectedIngredients() {
+    Alert.alert('Limpar', 'Deseja limpar os ingredientes selecionados?', [
+      {
+        text: 'Cancelar',
+        style: 'cancel',
+      },
+      {
+        text: 'Sim, limpar',
+        onPress: () => setSelected([]),
+      },
+    ])
+  }
+
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      {Array.from({ length: 100 }).map((_, index) => (
-        <Ingredient
-          key={String(index)}
-          name="Tomate"
-          image=""
-          selected={selected.includes(String(index))}
-          onPress={() => handleToggleSelectedIngredient(String(index))}
+    <>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        {Array.from({ length: 100 }).map((_, index) => (
+          <Ingredient
+            key={String(index)}
+            name="Tomate"
+            image=""
+            selected={selected.includes(String(index))}
+            onPress={() => handleToggleSelectedIngredient(String(index))}
+          />
+        ))}
+      </ScrollView>
+      {selected.length > 0 && (
+        <Selected
+          quantity={selected.length}
+          onClear={handleClearSelectedIngredients}
+          onSearch={() => {}}
         />
-      ))}
-    </ScrollView>
+      )}
+    </>
   )
 }
