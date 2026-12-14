@@ -4,6 +4,8 @@ import Animated, { BounceOutDown, SlideInDown } from 'react-native-reanimated'
 
 import { theme } from '@/theme'
 
+import { Button } from '../Button'
+
 import { styles } from './styles'
 
 type Props = {
@@ -28,6 +30,7 @@ export function Selected({ quantity, onClear, onSearch }: Props) {
           color={theme.colors.gray_400}
         />
       </View>
+      <Button title="Encontrar" onPress={onSearch} />
     </Animated.View>
   )
 }
